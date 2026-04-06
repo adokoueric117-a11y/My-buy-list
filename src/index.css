@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+html{
+  background-color: rgb(1, 27, 36);
+  color: aliceblue;
+}
