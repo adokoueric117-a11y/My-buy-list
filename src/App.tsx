@@ -1,4 +1,4 @@
-import { ClipboardPlus, NotebookPen, Trash2 } from "lucide-react";
+import { ClipboardPlus, NotebookPen, Trash, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -56,6 +56,15 @@ export default function App() {
     setTache(Tache.filter(Tach => Tach.id !== id));
   }
 
+  function ClearAll(): void {
+  if (Tache.length === 0) return; // Rien à faire si c'est déjà vide
+
+  const confirmClear = window.confirm("Voulez-vous vraiment supprimer toute la liste ?");
+  if (confirmClear) {
+    setTache([]); // On vide l'état, le LocalStorage suivra via l'useEffect
+  }
+}
+
   return (
     <div className="max-w-md mx-auto">
       <div className="flex items-center justify-center">
@@ -79,6 +88,11 @@ export default function App() {
           Ajouter <ClipboardPlus size={20} />
         </button>
       </div>
+      <div className="flex items-center justify-center">
+        <button className="mt-10 p-2 bg-green-600 rounded-lg flex gap-1.5"
+        onClick={ClearAll}
+        >Tout supprimer <Trash/></button>
+</div>
 
       <div className="mt-10">
         <ul className="flex flex-col gap-4">
